@@ -1,4 +1,5 @@
 import mysql from "mysql2/promise";
+import { DB_PAUSE, DbPausedError } from "./servicePause";
 
 const pick = (...values: Array<string | undefined>) =>
   values.find((v) => typeof v === "string" && v.length > 0);
@@ -124,7 +125,7 @@ const poolOptions: mysql.PoolOptions = {
 /**
  * 接続に mysql:// 文字列を使う（mysql2 のパーサ。パスワードに @ や + がある場合の手抜きパースより安全）
  */
-const pool = canUseUri
+const realPool = canUseUri
   ? mysql.createPool({
       uri: primaryMysqlUri!,
       ...poolOptions,
@@ -192,5 +193,21 @@ export function getDatabaseConnectionHints() {
         : undefined,
   };
 }
+
+/**
+ * DB を意図して休止しているとき（servicePause.ts）は、接続を試みずにすぐ失敗させる。
+ * タイムアウトまで待たせないため。query / execute / getConnection だけを差し替える。
+ */
+const PAUSED_METHODS = new Set(["query", "execute", "getConnection"]);
+const pool: mysql.Pool = DB_PAUSE
+  ? new Proxy(realPool, {
+      get(target, prop, receiver) {
+        if (typeof prop === "string" && PAUSED_METHODS.has(prop)) {
+          return () => Promise.reject(new DbPausedError(DB_PAUSE!));
+        }
+        return Reflect.get(target, prop, receiver);
+      },
+    })
+  : realPool;
 
 export default pool;

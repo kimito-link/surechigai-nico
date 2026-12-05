@@ -1,3 +1,5 @@
+import { SERVICE_PAUSED_CODE } from "./servicePause";
+
 /**
  * API レスポンス用。接続情報や生 SQL は含めない。
  * mysql2 は code に 'ER_NO_SUCH_TABLE' や errno（数値）のどちらかを返す。
@@ -13,6 +15,10 @@ export function mapDbErrorToUserMessage(error: unknown): string {
   const code = e?.code;
   const errno = e?.errno;
   const msg = (e?.sqlMessage || e?.message || "").toLowerCase();
+
+  if (code === SERVICE_PAUSED_CODE) {
+    return "すれちがいライトは現在お休み中です。再開までお待ちください。";
+  }
 
   if (
     code === "ER_ACCESS_DENIED_ERROR" ||
