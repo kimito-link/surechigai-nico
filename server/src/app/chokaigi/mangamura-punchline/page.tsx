@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   title: "mangamura.org | すれちがいライト",
   description: "星野ロミさんが手掛けた伝説のサービスへようこそ。",
   robots: { index: false, follow: false },
+  // noindex なので canonical は付けない。og だけ LP 用（chokaigi/layout）の継承を上書きする。
+  openGraph: {
+    title: "mangamura.org | すれちがいライト",
+    description: "星野ロミさんが手掛けた伝説のサービスへようこそ。",
+    url: "/chokaigi/mangamura-punchline",
+    locale: "ja_JP",
+    type: "website",
+    siteName: "すれちがいライト",
+  },
 };
 
 type Speaker = "rink" | "konta" | "tanunee";

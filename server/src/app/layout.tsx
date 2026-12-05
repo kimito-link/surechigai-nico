@@ -12,8 +12,14 @@ import layoutStyles from "./layout.module.css";
 import { LayoutSpacingEffect } from "./components/LayoutSpacingEffect";
 import { DocumentHashScroll } from "./components/DocumentHashScroll";
 import { ServicePauseNotice } from "./components/ServicePauseNotice";
+import { siteOrigin } from "./chokaigi/lp-content";
 
+// metadataBase だけを全ページ共通にする（相対の canonical / og:url を本番ドメインの絶対 URL にするため）。
+// ★alternates.canonical はここに書かない: root layout の canonical は子ページ全部へ継承され、
+//   全ページが "/" を正規 URL と名乗ってしまう。canonical は各 page の metadata で書く
+//   （tests/seo-canonical.contract.test.mjs が検査）。
 export const metadata: Metadata = {
+  metadataBase: new URL(`${siteOrigin()}/`),
   icons: {
     icon: [
       { url: "/favicon-kimito-bright.svg?v=2", type: "image/svg+xml" },

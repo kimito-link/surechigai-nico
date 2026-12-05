@@ -5,7 +5,6 @@ import { ChokaigiLayoutMetrics } from "./ChokaigiLayoutMetrics";
 import {
   LP_DESCRIPTION,
   LP_TITLE,
-  canonicalUrl,
   siteOrigin,
 } from "./lp-content";
 import styles from "./chokaigi.module.css";
@@ -17,17 +16,16 @@ export const viewport: Viewport = {
   themeColor: "#060c1a",
 };
 
+// ★alternates.canonical / openGraph.url はここに書かない（chokaigi/page.tsx に置く）。
+// layout の canonical は /chokaigi/special-thanks など子ページへ継承され、
+// 子ページが「/chokaigi の重複」と名乗ってしまう（2026-12-05 本番で確認）。
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteOrigin()}/`),
   title: LP_TITLE,
   description: LP_DESCRIPTION,
-  alternates: {
-    canonical: canonicalUrl(),
-  },
   openGraph: {
     title: LP_TITLE,
     description: LP_DESCRIPTION,
-    url: canonicalUrl(),
     locale: "ja_JP",
     type: "website",
     siteName: "すれちがいライト",

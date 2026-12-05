@@ -56,7 +56,10 @@ test("chokaigi/layout.tsx で viewport / themeColor / メタデータを定義�
   const src = readFileSync(layoutPath, "utf8");
   assert.ok(src.includes("viewport"), "viewport を export してください");
   assert.ok(src.includes("metadata") || src.includes("Metadata"), "metadata を定義してください");
-  assert.ok(src.includes("alternates") && src.includes("canonical"), "canonical URL を alternates で指定してください");
+  // canonical は layout ではなく page.tsx に置く（layout だと子ページへ /chokaigi の canonical が漏れる）。
+  assert.ok(!/alternates\s*:/.test(src), "chokaigi/layout.tsx に alternates（canonical）を置かないでください（子ページへ漏れます）");
+  const pageSrc = readFileSync(pagePath, "utf8");
+  assert.ok(pageSrc.includes("alternates") && pageSrc.includes("canonical"), "chokaigi/page.tsx で canonical URL を alternates で指定してください");
   assert.ok(
     src.includes("metadataBase") && src.includes("siteOrigin"),
     "OG 絶対URL用に metadataBase と siteOrigin を使ってください"

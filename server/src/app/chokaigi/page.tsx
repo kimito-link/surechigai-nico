@@ -1,4 +1,5 @@
-/** viewport / canonical: chokaigi/layout.tsx */
+/** viewport: chokaigi/layout.tsx ／ canonical: このファイルの metadata（layout に置くと子ページへ漏れる） */
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -14,6 +15,7 @@ import {
   LOGO_KIMITO_LINK_HEIGHT,
   LOGO_KIMITO_LINK_SRC,
   LOGO_KIMITO_LINK_WIDTH,
+  LP_DESCRIPTION,
   LP_TITLE,
   AFTER_EVENT_SECTION_PARAGRAPHS,
   AFTER_EVENT_SECTION_TITLE,
@@ -39,6 +41,7 @@ import {
   VENUE_SECTION_INTRO,
   VENUE_SECTION_POINTS,
   VENUE_SECTION_TITLE,
+  canonicalUrl,
   venueMapPdfAbsoluteUrl,
 } from "./lp-content";
 import styles from "./chokaigi.module.css";
@@ -76,6 +79,20 @@ const SPECIAL_THANKS_HIGHLIGHT_PROFILES = SPECIAL_THANKS_PROFILES.filter(
 const SPECIAL_THANKS_NORMAL_PROFILES = SPECIAL_THANKS_PROFILES.filter(
   (profile) => !profile.highlight
 );
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: canonicalUrl(),
+  },
+  openGraph: {
+    title: LP_TITLE,
+    description: LP_DESCRIPTION,
+    url: canonicalUrl(),
+    locale: "ja_JP",
+    type: "website",
+    siteName: "すれちがいライト",
+  },
+};
 
 export default function ChokaigiPage() {
   return (

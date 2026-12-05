@@ -45,12 +45,15 @@ export async function generateMetadata({
       name: row.display_name,
     }
   );
+  const canonical = `/yukkuri/explained/${encodeURIComponent(row.x_handle)}`;
   return {
     title,
     description,
+    alternates: { canonical },
     openGraph: {
       title,
       description,
+      url: canonical,
       type: "article",
       images: [{ url: ogImage, width: 1200, height: 630 }],
     },

@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "都道府県別クリエイター一覧 | すれちがいライト",
   description:
     "これまでに「すれちがいライト」に参加された方を都道府県ごとにまとめた一覧です。47都道府県すべてのクリエイターが集うことを目指しています。",
+  alternates: {
+    canonical: "/creators",
+  },
 };
 
 const REGION_ORDER = [

@@ -9,10 +9,11 @@ import {
   HOME_USAGE_HIGHLIGHTS,
   HOME_USAGE_SECTION_INTRO,
   HOME_USAGE_SECTION_TITLE,
-  LP_DESCRIPTION,
-  LP_TITLE,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
   USAGE_SECTION_HEADING_ID,
 } from "./chokaigi/lp-content";
+import { HomeJsonLd } from "./HomeJsonLd";
 import { HomeVenueWander } from "./HomeVenueWander";
 import { PrefetchChokaigiWhenVisible } from "./components/PrefetchChokaigiRoutes";
 import HeroStats from "./components/HeroStats";
@@ -27,12 +28,18 @@ import styles from "./page.module.css";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+// canonical はページごとに書く（root layout に置くと全ページへ "/" が漏れる）。
+// 絶対 URL 化は root layout の metadataBase（siteOrigin()）が行う。
 export const metadata: Metadata = {
-  title: LP_TITLE,
-  description: LP_DESCRIPTION,
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: LP_TITLE,
-    description: LP_DESCRIPTION,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: "/",
     locale: "ja_JP",
     type: "website",
     siteName: "すれちがいライト",
@@ -48,6 +55,7 @@ const AVATAR_FRAME: [string, string][] = [
 export default function Home() {
   return (
     <main className={styles.shell}>
+      <HomeJsonLd />
       {/* 最上部の統計バンド：どの画面サイズでもファーストビューに収まる高さに抑える */}
       <div className={styles.heroStatsBand} aria-label="参加状況サマリー">
         <Suspense fallback={null}>
