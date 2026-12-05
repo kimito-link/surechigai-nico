@@ -12,10 +12,8 @@
  */
 export type DbPause = { since: string; reason: string };
 
-export const DB_PAUSE: DbPause | null = {
-  since: "2026-11-16",
-  reason: "超会議2026の会期終了にともない、データベースを休止しています",
-};
+// 2026-12-05: りんくの判断で DB を再開（Railway の MySQL を redeploy し、Vercel の接続先を合わせた）。
+export const DB_PAUSE: DbPause | null = null;
 
 export const SERVICE_PAUSED_CODE = "SERVICE_PAUSED";
 
