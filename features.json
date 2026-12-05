@@ -1,0 +1,49 @@
+{
+  "$comment": "今動いていて、消えたら困る機能の一覧（正本: https://github.com/kimito-link/web-ios-android/blob/main/docs/ai-rules/11_NO_REGRESSION.md）。修正のたびに check-features-alive.mjs が全部そろっているか確かめる。新しい機能を作ったらここに足す。消すときは外して PR 本文に「消してよい: 機能名（理由）」を書く。",
+  "features": [
+    {
+      "name": "トップページ（すれちがいライト × ゆっくり解説）",
+      "anchors": [
+        { "file": "server/src/app/page.tsx", "contains": "import { YukkuriHero } from \"./chokaigi/YukkuriHero\"" },
+        { "file": "server/src/app/chokaigi/lp-content.ts", "contains": "export const HERO_TITLE_MAIN = \"すれちがいライト × ゆっくり解説\"" }
+      ],
+      "smoke": [{ "path": "/", "contains": "すれちがいライト × ゆっくり解説" }]
+    },
+    {
+      "name": "超会議の案内ページ（/chokaigi）",
+      "anchors": [{ "file": "server/src/app/chokaigi/YukkuriHero.tsx", "contains": "{HERO_TITLE_MAIN}" }],
+      "smoke": [{ "path": "/chokaigi", "contains": "すれちがいライト × ゆっくり解説" }]
+    },
+    {
+      "name": "都道府県別クリエイター一覧",
+      "anchors": [{ "file": "server/src/app/creators/page.tsx", "contains": "都道府県別クリエイター一覧" }],
+      "smoke": [{ "path": "/creators", "contains": "都道府県別クリエイター一覧" }]
+    },
+    {
+      "name": "ログイン",
+      "anchors": [{ "file": "server/src/app/sign-in/[[...sign-in]]/page.tsx", "contains": "export default function SignInPage" }],
+      "smoke": [{ "path": "/sign-in", "contains": "すれちがいライト" }]
+    },
+    {
+      "name": "ゆっくり解説を作る API",
+      "anchors": [
+        { "file": "server/src/app/api/yukkuri-explain/route.ts", "contains": "export async function POST" },
+        { "file": "server/src/app/api/yukkuri-explain-tweet/route.ts", "contains": "export async function" }
+      ]
+    },
+    {
+      "name": "すれちがいの記録（位置の送信・すれちがい一覧の API）",
+      "anchors": [
+        { "file": "server/src/app/api/locations/route.ts", "contains": "export async function POST" },
+        { "file": "server/src/app/api/encounters/route.ts", "contains": "export async function GET" }
+      ]
+    },
+    {
+      "name": "本番公開の仕組み（Vercel が server/ を自動で出す・要るときだけビルド）",
+      "anchors": [
+        { "file": "server/vercel.json", "contains": "\"ignoreCommand\": \"node ../scripts/vercel-ignore-build.mjs\"" },
+        { "file": "server/vercel.json", "contains": "/api/admin/yukkuri-backfill" }
+      ]
+    }
+  ]
+}
