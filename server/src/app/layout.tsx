@@ -11,6 +11,7 @@ import { AnalyticsNavigationTracker } from "./components/AnalyticsNavigationTrac
 import layoutStyles from "./layout.module.css";
 import { LayoutSpacingEffect } from "./components/LayoutSpacingEffect";
 import { DocumentHashScroll } from "./components/DocumentHashScroll";
+import { ServicePauseNotice } from "./components/ServicePauseNotice";
 
 export const metadata: Metadata = {
   icons: {
@@ -60,6 +61,7 @@ export default function RootLayout({
             <AnalyticsNavigationTracker />
           </Suspense>
           <PrefetchChokaigiRoutes />
+          <ServicePauseNotice />
           <SiteHeader />
           <div
             id="main-content"

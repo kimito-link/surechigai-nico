@@ -155,3 +155,12 @@ test("mapDbErrorToUserMessage: stack trace が漏れない", () => {
   // （code / errno が無いので）
   assert.ok(!msg.includes("secret detail"));
 });
+
+// ---------- 意図した休止 ----------
+
+test("mapDbErrorToUserMessage: SERVICE_PAUSED → 休止中の案内（接続情報は出さない）", () => {
+  const msg = mapDbErrorToUserMessage({ code: "SERVICE_PAUSED" });
+  assert.ok(msg.includes("お休み中"));
+  assert.ok(!msg.includes("Vercel"));
+  assert.ok(!msg.includes("Railway"));
+});
