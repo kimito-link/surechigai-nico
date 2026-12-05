@@ -16,10 +16,30 @@ import { RomiProfileCard } from "../RomiProfileCard";
 import { SpecialThanksProfileCard } from "../SpecialThanksProfileCard";
 import { XLogoIcon } from "../XLogoIcon";
 
+const SPECIAL_THANKS_TITLE = "Special Thanks・クレジット | すれちがいライト";
+const SPECIAL_THANKS_DESCRIPTION =
+  "Special Thanks のみなさま（佐藤ゆうかさん／Soletta、大木ハルミさん、アフランカフェ、oto1to1 ほか）の個別紹介と、本アプリで利用している第三者素材（地図・音声・ライブラリ等）のクレジット・帰属表示ページです。";
+
+// canonical / og はこのページ自身のものを書く（書かないと chokaigi/layout の LP 用 og を継承する）。
 export const metadata: Metadata = {
-  title: "Special Thanks・クレジット | すれちがいライト",
-  description:
-    "Special Thanks のみなさま（佐藤ゆうかさん／Soletta、大木ハルミさん、アフランカフェ、oto1to1 ほか）の個別紹介と、本アプリで利用している第三者素材（地図・音声・ライブラリ等）のクレジット・帰属表示ページです。",
+  title: SPECIAL_THANKS_TITLE,
+  description: SPECIAL_THANKS_DESCRIPTION,
+  alternates: {
+    canonical: "/chokaigi/special-thanks",
+  },
+  openGraph: {
+    title: SPECIAL_THANKS_TITLE,
+    description: SPECIAL_THANKS_DESCRIPTION,
+    url: "/chokaigi/special-thanks",
+    locale: "ja_JP",
+    type: "website",
+    siteName: "すれちがいライト",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SPECIAL_THANKS_TITLE,
+    description: SPECIAL_THANKS_DESCRIPTION,
+  },
 };
 
 const CREDIT_CATEGORY_HEADINGS: Record<

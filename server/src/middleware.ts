@@ -130,6 +130,13 @@ function isUnprotectedApiPath(pathname: string): boolean {
 
 const isPublicRoute = createRouteMatcher([
   "/",
+  /**
+   * 検索エンジン向けの metadata route（src/app/sitemap.ts・robots.ts）。
+   * ここに無いと Clerk の protect が未ログインのクローラーへ 404 を返す
+   * （2026-12-05 本番の /sitemap.xml が x-clerk-auth-reason: protect-rewrite で 404 だった）。
+   */
+  "/sitemap.xml",
+  "/robots.txt",
   "/chokaigi(.*)",
   /**
    * 都道府県別クリエイター一覧。/chokaigi LP のファーストビュー下と

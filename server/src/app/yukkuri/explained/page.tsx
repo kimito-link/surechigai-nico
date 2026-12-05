@@ -17,6 +17,10 @@ export const metadata: Metadata = {
   title: "ゆっくり解説アーカイブ | すれちがいライト",
   description:
     "すれちがいライトのゆっくり解説で紹介された X アカウント一覧です。解説文は会場・Web から生成された内容がサイト上に残り、シェア用ページへもリンクできます。",
+  // ?q= / ?since= の絞り込みは同じ一覧の別表示なので、正規 URL は素の一覧にまとめる。
+  alternates: {
+    canonical: "/yukkuri/explained",
+  },
 };
 
 function excerpt(text: string, max = 120): string {

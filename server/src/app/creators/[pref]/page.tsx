@@ -27,6 +27,9 @@ export async function generateMetadata({
   return {
     title: `${decoded} のクリエイター一覧 | すれちがいライト`,
     description: `${decoded} から「すれちがいライト」にご参加された方の一覧です。`,
+    alternates: {
+      canonical: `/creators/${encodeURIComponent(decoded)}`,
+    },
   };
 }
 
